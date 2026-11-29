@@ -105,11 +105,11 @@ docs/                              Documentación del proyecto
 
 ## Limitaciones conocidas
 
-- La API está abierta, sin autenticación ni roles (configuración temporal de desarrollo).
+- Las cuentas de demostración usan una contraseña conocida (solo para desarrollo). En un despliegue real hay que arrancar con DEMO_USUARIOS=false.
 - Los horarios de atención solo se cargan desde la migración de datos de prueba. Un médico nuevo no puede recibir citas hasta que tenga horarios.
 - No hay baja de pacientes ni de médicos.
 - Dos citas agendadas exactamente al mismo tiempo con el mismo médico podrían pasar la validación a la vez.
 
 ## Trabajo futuro
 
-Autenticación con roles, gestión de horarios de atención desde la API, baja lógica de pacientes y médicos, y bloqueo a nivel de base de datos para la concurrencia.
+Gestión de horarios de atención desde la API, baja lógica de pacientes y médicos, y bloqueo a nivel de base de datos para la concurrencia.
