@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Mi panel')}"></head>
+<body>
+<header th:replace="~{fragments :: navbar(${correo})}"></header>
+<main class="ancho">
+  <h1 th:text="${titulo}">Citas</h1>
+  <p class="sub">Sesión iniciada como <span th:text="${etiqueta}">paciente</span>.</p>
+
+  <p class="vacio" th:if="${#lists.isEmpty(citas)}" th:text="${vacio}">No hay citas.</p>
+
+  <ul class="citas" th:unless="${#lists.isEmpty(citas)}">
+    <li class="cita" th:each="c : ${citas}"
+        th:classappend="${'estado-' + #strings.toLowerCase(c.estado().name())}">
+      <div class="cita-fecha">
+        <span class="dia" th:text="${#temporals.format(c.inicio(), 'dd')}">07</span>
+        <span class="mes" th:text="${#temporals.format(c.inicio(), 'MMM yyyy')}">ene 2030</span>
+      </div>
+      <div class="cita-datos">
+        <p class="hora" th:text="${#temporals.format(c.inicio(), 'HH:mm') + ' a ' + #temporals.format(c.fin(), 'HH:mm')}">10:00 a 10:30</p>
+        <p class="detalle" th:if="${mostrarMedico}">Médico: <span th:text="${c.medico()}">Nombre</span></p>
+        <p class="detalle" th:if="${mostrarPaciente}">Paciente: <span th:text="${c.paciente()}">Nombre</span></p>
+        <p class="detalle" th:if="${c.motivo() != null and !#strings.isEmpty(c.motivo())}" th:text="${c.motivo()}">Motivo</p>
+        <p class="estado" th:text="${#strings.capitalize(#strings.toLowerCase(c.estado().name()))}">Pendiente</p>
+      </div>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

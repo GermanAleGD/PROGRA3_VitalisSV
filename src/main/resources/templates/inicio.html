@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Inicio')}"></head>
+<body>
+<header th:replace="~{fragments :: navbar(${correo})}"></header>
+<main class="ancho">
+  <section class="portada">
+    <div>
+      <h1>Tus citas médicas, en un solo lugar</h1>
+      <p class="intro">Crea tu cuenta de paciente para consultar tus citas. La clínica agenda cada cita dentro del horario del médico y sin que se cruce con otra.</p>
+      <div class="acciones">
+        <a class="boton boton-grande" th:if="${correo == null}" th:href="@{/registro}">Crear cuenta</a>
+        <a class="boton boton-grande boton-claro" th:if="${correo == null}" th:href="@{/login}">Iniciar sesión</a>
+        <a class="boton boton-grande" th:if="${correo != null}" th:href="@{/app}">Ir a mi panel</a>
+      </div>
+    </div>
+    <figure class="ejemplo">
+      <ul class="citas">
+        <li class="cita estado-confirmada">
+          <div class="cita-fecha">
+            <span class="dia">09</span>
+            <span class="mes">dic 2026</span>
+          </div>
+          <div class="cita-datos">
+            <p class="hora">10:00 a 10:30</p>
+            <p class="detalle">Médico: Ana Ramírez</p>
+            <p class="detalle">Control general</p>
+            <p class="estado">Confirmada</p>
+          </div>
+        </li>
+      </ul>
+      <figcaption>Así se ve una cita en tu panel. Los datos son ficticios.</figcaption>
+    </figure>
+  </section>
+
+  <section class="roles">
+    <div>
+      <h2>Pacientes</h2>
+      <p>Consulta el historial de tus citas, incluidas las canceladas.</p>
+    </div>
+    <div>
+      <h2>Médicos</h2>
+      <p>Revisa tu agenda del día, ordenada por hora y sin citas canceladas.</p>
+    </div>
+    <div>
+      <h2>Administración</h2>
+      <p>Consulta todas las citas de la clínica. Las cuentas de médicos y administración las crea la clínica.</p>
+    </div>
+  </section>
+</main>
+<footer class="pie">VitalisSV es un proyecto académico con datos ficticios.</footer>
+</body>
+</html>

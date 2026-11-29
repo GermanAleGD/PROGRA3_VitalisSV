@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Crear cuenta')}"></head>
+<body>
+<header th:replace="~{fragments :: navbar(null)}"></header>
+<main class="estrecho">
+  <h1>Crear cuenta de paciente</h1>
+  <form class="formulario" th:action="@{/registro}" th:object="${form}" method="post" novalidate>
+    <div class="aviso aviso-error" th:if="${#fields.hasGlobalErrors()}">
+      <p th:each="e : ${#fields.globalErrors()}" th:text="${e}">Error</p>
+    </div>
+
+    <label for="nombre">Nombre</label>
+    <input id="nombre" type="text" autocomplete="given-name" th:field="*{nombre}">
+    <small class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></small>
+
+    <label for="apellido">Apellido</label>
+    <input id="apellido" type="text" autocomplete="family-name" th:field="*{apellido}">
+    <small class="error" th:if="${#fields.hasErrors('apellido')}" th:errors="*{apellido}"></small>
+
+    <label for="documento">Documento de identidad</label>
+    <input id="documento" type="text" th:field="*{documento}">
+    <small class="error" th:if="${#fields.hasErrors('documento')}" th:errors="*{documento}"></small>
+
+    <label for="correo">Correo</label>
+    <input id="correo" type="email" autocomplete="email" th:field="*{correo}">
+    <small class="error" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></small>
+
+    <label for="telefono">Teléfono (opcional)</label>
+    <input id="telefono" type="text" autocomplete="tel" th:field="*{telefono}">
+    <small class="error" th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}"></small>
+
+    <label for="fechaNacimiento">Fecha de nacimiento (opcional)</label>
+    <input id="fechaNacimiento" type="date" th:field="*{fechaNacimiento}">
+    <small class="error" th:if="${#fields.hasErrors('fechaNacimiento')}" th:errors="*{fechaNacimiento}"></small>
+
+    <label for="password">Contraseña (mínimo 8 caracteres)</label>
+    <input id="password" type="password" autocomplete="new-password" th:field="*{password}">
+    <small class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></small>
+
+    <label for="confirmar">Repite la contraseña</label>
+    <input id="confirmar" type="password" autocomplete="new-password" th:field="*{confirmar}">
+    <small class="error" th:if="${#fields.hasErrors('confirmar')}" th:errors="*{confirmar}"></small>
+
+    <button class="boton boton-grande" type="submit">Crear cuenta</button>
+  </form>
+  <p class="nota">¿Ya tienes cuenta? <a th:href="@{/login}">Inicia sesión</a>.</p>
+</main>
+</body>
+</html>

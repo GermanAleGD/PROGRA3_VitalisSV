@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${titulo} + ' · VitalisSV'">VitalisSV</title>
+  <link rel="stylesheet" th:href="@{/css/vitalis.css}">
+</head>
+<body>
+<header th:fragment="navbar(correo)" class="barra">
+  <a class="marca" th:href="@{/}">VitalisSV</a>
+  <nav class="barra-nav" aria-label="Principal">
+    <th:block th:if="${correo != null}">
+      <span class="usuario" th:text="${correo}">usuario@correo.test</span>
+      <form th:action="@{/logout}" method="post" class="en-linea">
+        <button type="submit" class="boton boton-claro">Cerrar sesión</button>
+      </form>
+    </th:block>
+    <th:block th:if="${correo == null}">
+      <a class="boton boton-claro" th:href="@{/login}">Iniciar sesión</a>
+      <a class="boton" th:href="@{/registro}">Crear cuenta</a>
+    </th:block>
+  </nav>
+</header>
+</body>
+</html>
