@@ -6,7 +6,11 @@
 <main class="ancho">
   <h1 th:text="${titulo}">Citas</h1>
   <p class="sub">Sesión iniciada como <span th:text="${etiqueta}">paciente</span>.</p>
-
+<div th:if="${etiqueta == 'administrador'}" class="acciones">
+    <a class="boton" th:href="@{/app/citas}">
+        Gestionar citas
+    </a>
+</div>
   <p class="vacio" th:if="${#lists.isEmpty(citas)}" th:text="${vacio}">No hay citas.</p>
 
   <ul class="citas" th:unless="${#lists.isEmpty(citas)}">

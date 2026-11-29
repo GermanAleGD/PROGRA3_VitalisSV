@@ -141,3 +141,49 @@ main { margin: 0 auto; padding: 2.2rem 1.2rem; }
   .cita { grid-template-columns: 5.2rem 1fr; }
   .dia { font-size: 2rem; }
 }
+
+/* Gestión de citas */
+
+.gestion-formulario,
+.gestion-listado {
+    margin-top: 2rem;
+}
+
+.gestion-formulario {
+    padding: 1.5rem;
+    background: var(--hoja);
+    border: 1px solid var(--linea);
+    border-radius: 8px;
+}
+
+.gestion-formulario h2,
+.gestion-listado h2 {
+    margin-bottom: 1rem;
+}
+
+.formulario select {
+    padding: 0.65rem 0.7rem;
+    border: 1px solid #9fb2bf;
+    border-radius: 6px;
+    background: var(--hoja);
+    font: inherit;
+    color: var(--tinta);
+    width: 100%;
+}
+
+.boton-cancelar {
+    margin-top: 0.8rem;
+    background: var(--cancelada);
+    border-color: var(--cancelada);
+    font-size: 0.85rem;
+}
+
+.boton-cancelar:hover {
+    background: #7a2020;
+    border-color: #7a2020;
+}
+
+.gestion-listado {
+    padding-bottom: 2rem;
+}
+

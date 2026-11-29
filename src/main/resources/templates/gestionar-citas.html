@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Gestión de citas')}"></head>
+<body>
+
+<header th:replace="~{fragments :: navbar(${correo})}"></header>
+
+<main class="ancho">
+
+    <h1>Gestión de citas</h1>
+    <p class="sub">Administra las citas médicas de VitalisSV.</p>
+
+    <div class="aviso aviso-ok" th:if="${exito}">
+        <p th:text="${exito}"></p>
+    </div>
+
+    <div class="aviso aviso-error" th:if="${error}">
+        <p th:text="${error}"></p>
+    </div>
+
+    <section class="gestion-formulario" th:if="${puedeAgendar}">
+        <h2>Agendar nueva cita</h2>
+
+        <form class="formulario"
+              th:action="@{/app/citas/agendar}"
+              method="post">
+
+            <label for="pacienteId">Paciente</label>
+            <select id="pacienteId" name="pacienteId" required>
+                <option value="">Seleccionar paciente</option>
+                <option th:each="p : ${pacientes}"
+                        th:value="${p.id}"
+                        th:text="${p.nombre + ' ' + p.apellido + ' - ' + p.documento}">
+                </option>
+            </select>
+
+            <label for="medicoId">Médico</label>
+            <select id="medicoId" name="medicoId" required>
+                <option value="">Seleccionar médico</option>
+                <option th:each="m : ${medicos}"
+                        th:value="${m.id}"
+                        th:text="${m.nombre + ' ' + m.apellido + ' - ' + m.especialidad.nombre}">
+                </option>
+            </select>
+
+            <label for="inicio">Fecha y hora de inicio</label>
+            <input type="datetime-local"
+                   id="inicio"
+                   name="inicio"
+                   required>
+
+            <label for="fin">Fecha y hora de finalización</label>
+            <input type="datetime-local"
+                   id="fin"
+                   name="fin"
+                   required>
+
+            <label for="motivo">Motivo de consulta</label>
+            <input type="text"
+                   id="motivo"
+                   name="motivo"
+                   maxlength="255"
+                   placeholder="Ej. Consulta general">
+
+            <button class="boton" type="submit">
+                Agendar cita
+            </button>
+        </form>
+    </section>
+
+    <section class="gestion-listado">
+        <h2 th:text="${tituloListado}">Mis citas</h2>
+
+        <p class="vacio"
+           th:if="${#lists.isEmpty(citas)}"
+           th:text="${mensajeVacio}">
+            Todavía no hay citas registradas.
+        </p>
+
+        <ul class="citas" th:unless="${#lists.isEmpty(citas)}">
+
+            <li class="cita"
+                th:each="c : ${citas}"
+                th:classappend="${'estado-' + #strings.toLowerCase(c.estado().name())}">
+
+                <div class="cita-fecha">
+                    <span class="dia"
+                          th:text="${#temporals.format(c.inicio(), 'dd')}">07</span>
+                    <span class="mes"
+                          th:text="${#temporals.format(c.inicio(), 'MMM yyyy')}">dic 2026</span>
+                </div>
+
+                <div class="cita-datos">
+
+                    <p class="hora"
+                       th:text="${#temporals.format(c.inicio(), 'HH:mm') + ' a ' + #temporals.format(c.fin(), 'HH:mm')}">
+                        10:00 a 10:30
+                    </p>
+
+                    <p class="detalle">
+                        Paciente:
+                        <strong th:text="${c.paciente()}">Paciente</strong>
+                    </p>
+
+                    <p class="detalle">
+                        Médico:
+                        <strong th:text="${c.medico()}">Médico</strong>
+                    </p>
+
+                    <p class="detalle"
+                       th:if="${c.motivo() != null}"
+                       th:text="${c.motivo()}">
+                        Motivo
+                    </p>
+
+                    <p class="estado"
+                       th:text="${#strings.capitalize(#strings.toLowerCase(c.estado().name()))}">
+                        Pendiente
+                    </p>
+
+                    <form th:if="${puedeCancelar and c.estado().name() != 'CANCELADA' and c.estado().name() != 'COMPLETADA'}"
+                          th:action="@{/app/citas/{id}/cancelar(id=${c.id()})}"
+                          method="post"
+                          onsubmit="return confirm('¿Estás seguro de cancelar esta cita?');">
+
+                        <button type="submit" class="boton boton-cancelar">
+                            Cancelar cita
+                        </button>
+
+                    </form>
+
+                </div>
+            </li>
+        </ul>
+    </section>
+
+    <p class="nota">
+        <a th:href="@{/app}">Volver a mi panel</a>
+    </p>
+
+</main>
+</body>
+</html>
